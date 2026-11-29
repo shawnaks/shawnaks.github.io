@@ -29,6 +29,7 @@
    state (ink border, lift, shadow) is shared with the contact channel cards
    in main.css. */
 .project-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -38,6 +39,13 @@
     border-color .45s var(--ease),
     transform .45s var(--ease-out),
     box-shadow .45s var(--ease-out);
+}
+
+/* Whole card is one pointer target; the visible CTA stays the keyboard link. */
+.card-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .project-card .shot-slot {
@@ -72,6 +80,8 @@
 
 /* compact GitHub square — same border language as the social row */
 .project-repo {
+  position: relative;
+  z-index: 2;
   flex: none;
   display: grid;
   place-items: center;
@@ -148,6 +158,8 @@
 
 /* scaled-down `.cta`, pinned to the bottom of every card */
 .cta.card-cta {
+  position: relative;
+  z-index: 2;
   align-self: flex-start;
   margin-top: auto;
   padding: 13px 14px;
@@ -235,6 +247,9 @@
 .section-body.case-body {
   max-width: 860px;
 }
+
+/* Phones lose the header nav and rail, so each record gets a top exit. */
+.case-back-top { display: none; }
 
 /* Reading progress: the case-study page edge keeps the same 15px spine
    language as the title slab and TLDR, and fills top→bottom with --read. */
@@ -570,6 +585,24 @@
    responsive — one card per row, single-column meta & pairs
    ========================================================================== */
 @media (max-width: 767px) {
+  .case-back-top {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border: 3px solid var(--fg);
+    color: var(--fg);
+    text-decoration: none;
+    font: 700 var(--text-xs)/1 var(--ui);
+    transition: border-color .3s linear;
+  }
+
+  .case-back-top:hover,
+  .case-back-top:focus-visible {
+    border-color: var(--accent);
+  }
+
   .project-grid {
     grid-template-columns: 1fr;
     gap: 22px;

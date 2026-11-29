@@ -21,9 +21,6 @@ import { useEmailCopy } from '../hooks/useEmailCopy';
 import { prefersReducedMotion } from '../hooks/useScramble';
 import '../styles/contact.css';
 
-/** Humans take longer than this to fill a real message; bots do not. */
-const MIN_FILL_MS = 3000;
-
 type Notice = { kind: 'success' | 'error' | 'info' | 'wait'; text: string };
 
 type Channel = {
@@ -91,7 +88,6 @@ export function Contact({ onNavigate }: ContactProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
-  const firstEditAt = useRef<number | null>(null);
 
   // One limiter for the mount; storage + clock are injectable for tests.
   const [limiter] = useState(() => createRateLimiter());
@@ -144,9 +140,6 @@ export function Contact({ onNavigate }: ContactProps) {
     const { value } = event.target;
     setValues((current) => ({ ...current, [field]: value }));
     if (field !== 'website') {
-      // Bot timing runs from the first real edit, not page mount: a visitor
-      // who autofills and submits quickly after a late first keystroke is human.
-      firstEditAt.current ??= Date.now();
       setErrors((current) =>
         current[field] ? { ...current, [field]: undefined } : current,
       );
@@ -161,7 +154,6 @@ export function Contact({ onNavigate }: ContactProps) {
     // A filled honeypot is always a bot: pretend the send worked, do nothing
     // real, and leave no rate-limit timestamp behind.
     if (values.website.trim() !== '') {
-      firstEditAt.current = null;
       setValues({ ...EMPTY_CONTACT });
       setErrors({});
       setNotice({ kind: 'success', text: SENT_SUCCESS });
@@ -174,9 +166,6 @@ export function Contact({ onNavigate }: ContactProps) {
     const invalid = Object.keys(result.errors) as ContactField[];
     setErrors(result.errors);
     if (invalid.length > 0) {
-      // A form that already failed validation is a human correcting it, not a
-      // bot: move the fill timer past the window so the retry is never flagged.
-      firstEditAt.current = Date.now() - MIN_FILL_MS;
       setNotice({ kind: 'error', text: 'Check the highlighted fields above.' });
       const first = invalid[0];
       window.requestAnimationFrame(() => {
@@ -189,19 +178,6 @@ export function Contact({ onNavigate }: ContactProps) {
         }
         field.focus();
       });
-      return;
-    }
-
-    // Only a complete form can be "too fast": a deep-link visitor who hits
-    // send straight away gets the field errors above, not a fake success.
-    // Timing runs from the first edit, so a fast submit later in the visit
-    // (autofill, paste, a second attempt) still sends normally.
-    const firstEdit = firstEditAt.current;
-    if (firstEdit !== null && Date.now() - firstEdit < MIN_FILL_MS) {
-      firstEditAt.current = null;
-      setValues({ ...EMPTY_CONTACT });
-      setErrors({});
-      setNotice({ kind: 'success', text: SENT_SUCCESS });
       return;
     }
 
@@ -278,7 +254,6 @@ export function Contact({ onNavigate }: ContactProps) {
       // before opening the mailto so the navigation cannot skip it.
       limiter.record();
       setNow(Date.now());
-      firstEditAt.current = null;
       setValues({ ...EMPTY_CONTACT });
       setErrors({});
       setNotice({ kind: 'success', text: mailto ? MAILTO_SUCCESS : SENT_SUCCESS });

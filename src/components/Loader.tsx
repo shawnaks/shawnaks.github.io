@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
-/** Minimum time the loader is shown (vanilla boot: max(0, 1100 - elapsed)). */
-const LOADER_MS = 1100;
+/** Minimum time the loader is shown (vanilla boot: max(0, 350 - elapsed)). */
+const LOADER_MS = 350;
 /** Fade-out duration before the node is removed. */
-const FADE_MS = 1100;
+const FADE_MS = 300;
 /** Module boot timestamp — the closest React analogue to the vanilla `t0`. */
 const BOOT_TIME = performance.now();
 
@@ -14,7 +14,7 @@ type LoaderProps = {
 
 /**
  * Boot loader. Adds `is-loading` to <body> while visible, then `is-done` and
- * self-removes after the 1s fade. Keep it mounted until it returns null;
+ * self-removes after the fade. Keep it mounted until it returns null;
  * unmounting it early also cleans up the body class and cancels the fade.
  */
 export function Loader({ onDone }: LoaderProps) {

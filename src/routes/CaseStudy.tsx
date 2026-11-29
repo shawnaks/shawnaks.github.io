@@ -126,6 +126,10 @@ function CaseStudyView({ project, onNavigate }: CaseStudyViewProps) {
           <SectionTitle id={`${id}-title`} text={project.name} level="h1" />
         </header>
 
+        <TransitionLink className="case-back-top" to="/projects/" onNavigate={onNavigate}>
+          Back to projects
+        </TransitionLink>
+
         <div className="section-body case-body">
           {project.slug === 'pong' ? (
             <PongGame />

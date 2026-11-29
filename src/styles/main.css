@@ -97,6 +97,25 @@ body.is-loading { overflow: hidden; }
 ::selection { background: var(--accent); color: #fff; }
 
 :focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+/* Skip link: off-screen until focused, then pinned above the fixed header. */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 500;
+  padding: 12px 16px;
+  background: var(--bg);
+  border: 3px solid var(--fg);
+  color: var(--fg);
+  font: 700 var(--text-sm)/1 var(--ui);
+  text-decoration: none;
+  transform: translateY(calc(-100% - 20px));
+}
+.skip-link:focus-visible {
+  transform: none;
+  outline: 3px solid var(--accent-ink);
+  outline-offset: 2px;
+}
 .section-title:focus { outline: none; }
 /* Programmatic route-focus target: no ring around the whole page. */
 #main:focus { outline: none; }
@@ -494,6 +513,10 @@ ul { list-style: none; }
 .tile-grid-label { font: 700 var(--text-xs)/1 var(--ui); color: var(--accent-ink); margin: 0 0 1.4em; }
 .tile-grid { display: flex; flex-wrap: wrap; margin: 0 -10px; }
 .tile-grid > li { width: 25%; padding: 10px; }
+/* Home tiles grow with their label (200% text); the compact header tiles keep
+   their fixed 45px height. */
+.tile-grid .element-box { height: auto; min-height: 150px; }
+.tile-grid .full { overflow-wrap: anywhere; }
 
 /* social icons — centred group; the scroll cue sits below it */
 .social-row { display: flex; justify-content: center; gap: 14px; margin-top: 2.2em; }
@@ -828,6 +851,10 @@ ul { list-style: none; }
 }
 
 @media (max-width: 767px) {
+  html {
+    scroll-padding-top: 90px;
+    scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
   :root {
     --text-base: 1.6rem;     /* 16px — mobile reading copy */
     --text-md: 1.7rem;
@@ -904,7 +931,8 @@ ul { list-style: none; }
   .page-stack > .section:last-child,
   #main > .section:last-child { page-break-after: auto; }
   .skill-fill { width: 100% !important; }
-  .anim, .rule { opacity: 1 !important; transform: none !important; width: 100% !important; }
+  .anim, .rule { opacity: 1 !important; transform: none !important; }
+  .rule { width: 100% !important; }
   .title-bar { display: none !important; }
   .section--page .title-text { color: var(--fg) !important; }
   .glitch::before, .glitch::after { display: none !important; }

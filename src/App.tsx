@@ -122,6 +122,16 @@ function Shell() {
       <IconSprite />
       <Loader onDone={() => setReady(true)} />
       <RouteEffects />
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById('main')?.focus();
+        }}
+      >
+        Skip to content
+      </a>
       <Header
         ready={ready}
         onNavigate={handleSectionNavigate}

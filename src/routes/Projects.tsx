@@ -21,6 +21,13 @@ function ProjectCard({ project, onNavigate }: ProjectCardProps) {
 
   return (
     <article className="project-card">
+      <TransitionLink
+        className="card-hit"
+        aria-hidden="true"
+        tabIndex={-1}
+        to={`/case-study/${project.slug}/`}
+        onNavigate={onNavigate}
+      />
       <ScreenshotFrame
         src={project.image?.src}
         alt={project.image?.alt ?? `${project.name} — Screenshot coming soon`}

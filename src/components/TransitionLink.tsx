@@ -4,10 +4,12 @@ import { isPlainClick } from '../lib/sections';
 
 type TransitionLinkProps = {
   to: string;
-  children: ReactNode;
+  children?: ReactNode;
   className?: string;
   /** Page-transition hook. Without it this behaves exactly like `<Link>`. */
   onNavigate?: (e: MouseEvent, to: string) => void;
+  'aria-hidden'?: 'true' | 'false' | boolean;
+  tabIndex?: number;
 };
 
 /**
@@ -15,7 +17,7 @@ type TransitionLinkProps = {
  * inline pill links so they get the outgoing animation too (no clone; they
  * are not tiles, matching the vanilla behaviour).
  */
-export function TransitionLink({ to, children, className, onNavigate }: TransitionLinkProps) {
+export function TransitionLink({ to, children, className, onNavigate, 'aria-hidden': ariaHidden, tabIndex }: TransitionLinkProps) {
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (!onNavigate || !isPlainClick(e)) return;
     e.preventDefault();
@@ -23,7 +25,7 @@ export function TransitionLink({ to, children, className, onNavigate }: Transiti
   };
 
   return (
-    <Link to={to} className={className} onClick={handleClick}>
+    <Link to={to} className={className} onClick={handleClick} aria-hidden={ariaHidden} tabIndex={tabIndex}>
       {children}
     </Link>
   );

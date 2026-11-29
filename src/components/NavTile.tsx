@@ -44,6 +44,7 @@ export function NavTile({ to, abbr, full, icon, size, onNavigate }: NavTileProps
       to={to}
       data-section={section ?? undefined}
       aria-current={isActive && size === 'sm' ? 'location' : undefined}
+      aria-label={full}
       className={['element-box', size === 'sm' ? 'element-box--sm' : '', isActive ? 'is-active' : '']
         .filter(Boolean)
         .join(' ')}
