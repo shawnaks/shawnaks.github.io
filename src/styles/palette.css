@@ -121,6 +121,9 @@
   flex: none;
 }
 
+/* Touch-only exit: the backdrop is fully covered on small screens. */
+.palette-close { display: none; }
+
 .palette-prompt {
   color: var(--accent-ink);
   font: 700 var(--text-base)/1 var(--ui);
@@ -276,8 +279,30 @@
     font-size: var(--text-xs);
   }
 
-  .palette-foot {
-    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  .palette-close {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin-right: -14px;
+    border: 0;
+    background: transparent;
+    color: var(--gray);
+    font: 400 24px/1 var(--ui);
+    cursor: pointer;
+  }
+
+  .palette-close:hover,
+  .palette-close:focus-visible {
+    color: var(--fg);
+  }
+
+  /* Keyboard hints make no sense on touch. */
+  .palette-foot { display: none; }
+
+  .palette-list {
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
   }
 }
 

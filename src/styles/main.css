@@ -11,6 +11,7 @@
   --fill: #2b2c33;           /* slabs, pills, rules — white text on top */
   --bg-subtle: #fafafa;      /* screenshot wells */
   --border: #e0e0e0;
+  --field-border: #8f9099;   /* input edge: ≥3:1 on --bg and --bg-subtle */
   --gray: #6b6d78;
   --accent: #0b852d;         /* the single accent (fills) */
   --accent-ink: #0b852d;     /* accent for small text + thin lines */
@@ -54,6 +55,7 @@
   --fill: #34353d;
   --bg-subtle: #1d1e24;
   --border: #3a3b44;
+  --field-border: #737580;   /* input edge: ≥3:1 on --bg and --bg-subtle */
   --gray: #9aa0ad;
   --accent: #1b8843;
   /* text/line accent: 7.5:1 on the page, 5.1:1 on --fill (AA for small bold) */

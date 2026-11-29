@@ -285,7 +285,7 @@
 .contact-input {
   width: 100%;
   min-width: 0;
-  border: 3px solid var(--border);
+  border: 3px solid var(--field-border);
   border-radius: 0;
   background: var(--bg-subtle);
   color: var(--fg);

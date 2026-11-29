@@ -392,6 +392,14 @@ export function CommandPalette({
               setActiveIndex(0);
             }}
           />
+          <button
+            type="button"
+            className="palette-close"
+            aria-label="Close command palette"
+            onClick={() => close(true)}
+          >
+            <span aria-hidden="true">×</span>
+          </button>
         </div>
 
         <div id={LIST_ID} className="palette-list" role="listbox" aria-label="Commands">
