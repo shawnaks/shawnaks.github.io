@@ -6,6 +6,7 @@ import { EMAIL, RESUME_HREF } from '../data/site';
 import { PROJECTS } from '../data/projects';
 import { SECTIONS, isPlainClick, sectionIdFromPath } from '../lib/sections';
 import type { SectionNavHandler } from '../lib/sections';
+import { pushDialog } from '../lib/dialogStack';
 import type { NavigateHandler } from '../lib/transition';
 import { useScrollLock } from '../hooks/useScrollLock';
 
@@ -232,18 +233,13 @@ export function CommandPalette({
   );
 
   // Shortcuts: Ctrl/Cmd+K always toggles; `/` opens only outside form fields.
+  // Escape is owned by the shared dialog stack so only the top dialog closes.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k') {
         event.preventDefault();
         if (open) close(true);
         else onOpenChange(true);
-        return;
-      }
-
-      if (open && event.key === 'Escape') {
-        event.preventDefault();
-        close(true);
         return;
       }
 
@@ -259,6 +255,12 @@ export function CommandPalette({
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [open, close, onOpenChange]);
+
+  // Only the most recently opened dialog receives Escape.
+  useEffect(() => {
+    if (!open) return;
+    return pushDialog(() => close(true));
+  }, [open, close]);
 
   useScrollLock(open);
 

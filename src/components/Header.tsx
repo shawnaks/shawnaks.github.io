@@ -27,6 +27,30 @@ export function Header({ ready, onNavigate, onOpenPalette }: HeaderProps) {
   const [dark, setDark] = useState(() => window.scrollY > 20);
   const [hidden, setHidden] = useState(() => window.scrollY > window.innerHeight);
   const lastY = useRef(0);
+  const headerRef = useRef<HTMLElement>(null);
+
+  // Publish the real header height: it grows with 200% text, so `#main`
+  // cannot keep a hardcoded offset. A translate keeps the rect height, so the
+  // observer never reacts to the is-hidden slide.
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    const root = document.documentElement;
+    const publish = () => root.style.setProperty('--header-h', `${header.getBoundingClientRect().height}px`);
+
+    publish();
+    if (typeof ResizeObserver === 'undefined') {
+      return () => root.style.removeProperty('--header-h');
+    }
+
+    const observer = new ResizeObserver(publish);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--header-h');
+    };
+  }, []);
 
   useEffect(() => {
     lastY.current = window.scrollY;
@@ -68,7 +92,7 @@ export function Header({ ready, onNavigate, onOpenPalette }: HeaderProps) {
     .join(' ');
 
   return (
-    <header className={className} id="header">
+    <header className={className} id="header" ref={headerRef}>
       <div className="header-wrap">
         <div className="logo">
           <Link to="/hello/" aria-label="Shawnak Samaddar — Home" onClick={handleLogoClick}>

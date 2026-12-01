@@ -85,8 +85,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border: 3px solid var(--fg);
   color: var(--fg);
   transition:
@@ -280,6 +280,9 @@
   font-size: var(--text-2xl);
   white-space: normal;
   max-width: 100%;
+  /* A single-word project name at 200% cannot wrap at spaces; break it rather
+     than widen the page. */
+  overflow-wrap: anywhere;
 }
 
 /* The RGB-split copies are nowrap and permanently visible; on multi-word
@@ -575,7 +578,11 @@
 }
 
 .case-back a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   color: var(--fg);
   text-decoration: none;
   padding-bottom: 2px;

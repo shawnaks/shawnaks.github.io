@@ -2,6 +2,7 @@ import '../styles/resume-preview.css';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { RESUME_HREF } from '../data/site';
+import { pushDialog } from '../lib/dialogStack';
 import { useScrollLock } from '../hooks/useScrollLock';
 
 /** Any trigger can open the preview without prop drilling. */
@@ -23,6 +24,7 @@ export function ResumePreview() {
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
 
   const close = useCallback(() => {
@@ -55,17 +57,31 @@ export function ResumePreview() {
     closeRef.current?.focus({ preventScroll: true });
   }, [open]);
 
-  // Esc closes; Tab cycles the dialog's own controls (the frame is not tabbable).
+  // Only the most recently opened dialog receives Escape.
+  useEffect(() => {
+    if (!open) return;
+    return pushDialog(close);
+  }, [open, close]);
+
+  // Clicking the PDF focuses its frame, where Esc cannot reach the dialog, so
+  // hand focus back to the close button on the next frame.
+  useEffect(() => {
+    if (!open) return;
+
+    const onBlur = () => {
+      if (document.activeElement !== iframeRef.current) return;
+      window.requestAnimationFrame(() => closeRef.current?.focus({ preventScroll: true }));
+    };
+
+    window.addEventListener('blur', onBlur);
+    return () => window.removeEventListener('blur', onBlur);
+  }, [open]);
+
+  // Tab cycles the dialog's own controls (the frame is not tabbable).
   useEffect(() => {
     if (!open) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        close();
-        return;
-      }
-
       if (event.key !== 'Tab') return;
 
       const panel = panelRef.current;
@@ -91,7 +107,7 @@ export function ResumePreview() {
 
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [open, close]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -142,6 +158,7 @@ export function ResumePreview() {
 
         <div className="resume-preview-sheet">
           <iframe
+            ref={iframeRef}
             className="resume-preview-frame"
             src={RESUME_HREF}
             title="Shawnak Samaddar Resume (PDF)"

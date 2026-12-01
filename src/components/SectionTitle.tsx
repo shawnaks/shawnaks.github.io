@@ -176,7 +176,7 @@ export function SectionTitle({
       id={id}
       tabIndex={-1}
       data-text={text}
-      aria-label={letters ? text : undefined}
+      aria-label={text}
     >
       <span className="title-bar" aria-hidden="true" />
       <span className="title-text" data-text={text}>

@@ -9,7 +9,7 @@
   /* The scroll lock's `stable` gutter shrinks the fixed containing block;
      vw keeps the sheet full-bleed over it. */
   width: 100vw;
-  z-index: 350; /* above the palette (300), below the loader (400) */
+  z-index: 350; /* above the page, below the command palette (360) and loader (400) */
   display: flex;
   align-items: center;
   justify-content: center;

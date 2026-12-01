@@ -196,7 +196,8 @@ ul { list-style: none; }
 .header {
   position: fixed;
   top: 0; left: 0; right: 0;
-  height: 75px;
+  height: auto;
+  min-height: 75px;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
   z-index: 100;
@@ -210,29 +211,42 @@ ul { list-style: none; }
 .header.is-dark   { background: var(--fill); border-bottom-color: var(--fill); }
 
 .header-wrap {
-  height: 100%;
-  padding: 0 20px;
+  /* 74 + the header's 1px bottom border = the original 75px bar. */
+  min-height: 74px;
+  height: auto;
+  padding: 8px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
+  row-gap: 8px;
 }
 
 /* logo */
+.logo { min-width: 0; }
 .logo a {
   display: flex;
   align-items: center;
   gap: 7px;
+  min-width: 0;
   text-decoration: none;
   color: var(--fg);
   font: 700 1.35em/1 var(--ui);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
+.logo-mark,
+.logo-text { min-width: 0; }
 .logo-mark { color: var(--accent-ink); }
 .header.is-dark .logo-text { color: #fff; }
 
 /* compact header nav */
-.primary-nav ul { display: flex; gap: 4px; }
+/* At large text the nav becomes the only child on its row: without these it
+   keeps its max-content width and its tiles run off the fixed header, which
+   documentElement.scrollWidth cannot report. Never wraps at 100%. */
+.primary-nav { min-width: 0; max-width: 100%; }
+.primary-nav ul { display: flex; flex-wrap: wrap; gap: 4px; }
 .element-box.element-box--sm {
   flex-direction: row;
   align-items: center;
@@ -422,7 +436,12 @@ ul { list-style: none; }
 /* ==========================================================================
    layout / sections
    ========================================================================== */
-#main { position: relative; margin-top: 75px; }
+#main {
+  position: relative;
+  margin-top: var(--header-h, 75px);
+  /* Keep the skip link's landing below the measured fixed header. */
+  scroll-margin-top: calc(var(--header-h, 75px) + 12px);
+}
 .container { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
 
 .section { position: relative; min-height: calc(100vh - 75px); padding: 50px 0 60px; }
@@ -472,7 +491,11 @@ ul { list-style: none; }
 
 /* inline pill links — the experience record pills */
 .record-pill {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   font-family: var(--ui);
   font-weight: 700;
   font-style: normal;
@@ -812,7 +835,7 @@ ul { list-style: none; }
    chrome only for that narrow band so the abbr layout keeps ~30px of slack
    at 768px; 767px and below is untouched (nav hidden, theme button only). */
 @media (min-width: 768px) and (max-width: 899px) {
-  .header-wrap { gap: 8px; padding: 0 16px; }
+  .header-wrap { gap: 8px; padding: 8px 16px; }
   .logo a { font-size: 1.1em; }
   .primary-nav ul { gap: 4px; }
   .element-box.element-box--sm { padding: 0 6px; gap: 6px; }
@@ -880,7 +903,7 @@ ul { list-style: none; }
 }
 
 @media (max-width: 420px) {
-  .social-row a { width: 42px; height: 42px; }
+  .social-row a { width: 44px; height: 44px; }
 }
 
 /* 320-340px: a 13-glyph word ("undergraduate") is wider than the 280px
