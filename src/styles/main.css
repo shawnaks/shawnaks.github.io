@@ -953,7 +953,22 @@ ul { list-style: none; }
   .page-stack > .section--home { min-height: 0; }
   .page-stack > .section:last-child,
   #main > .section:last-child { page-break-after: auto; }
+  /* decoration and interactive chrome are screen-only */
+  .leaf-rain, .scroll-cue, .contact-form, .cta-row, .case-pager,
+  .case-back-top, .pong-menu, .pong-dock, .toast { display: none !important; }
   .skill-fill { width: 100% !important; }
+  /* the fill's white label can't print on white paper; show the ink label */
+  .skill-name--top { display: block !important; color: var(--fg) !important; }
+  .skill-fill .skill-name { display: none !important; }
+  /* record pills print as ink outlines, not solid fills */
+  .record-pill {
+    color: var(--fg) !important;
+    background: transparent !important;
+    border: 1px solid var(--fg);
+    transform: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+  }
   .anim, .rule { opacity: 1 !important; transform: none !important; }
   .rule { width: 100% !important; }
   .title-bar { display: none !important; }
